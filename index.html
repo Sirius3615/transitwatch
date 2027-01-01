@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d0d0e">
 <title>TransitWatch — Live buses and trams across Croatia</title>
-<meta name="description" content="Live buses and trams in eight Croatian cities, for iPhone. See where your ride really is, when to leave, and when to get off.">
+<meta name="description" content="Live buses and trams in nine Croatian cities, for iPhone. See where your ride really is, when to leave, and when to get off.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=257bdcc1">
 <link rel="stylesheet" href="assets/site.css?v=8f576f57">
 <link rel="alternate" hreflang="en" href="https://sirius3615.github.io/transitwatch/">
@@ -37,11 +37,11 @@
   <canvas aria-hidden="true"></canvas>
   <div class="city-tip" hidden><span class="tip-badge"></span><span class="tip-dest"></span></div>
   <div class="city-head">
-    <p class="city-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>iPhone · Eight Croatian cities</p>
+    <p class="city-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>iPhone · Nine Croatian cities</p>
     <h1>TransitWatch</h1>
   </div>
   <div class="city-bar">
-    <p class="city-lead">Live buses and trams in eight Croatian cities. Know when to leave, and when to get off.</p>
+    <p class="city-lead">Live buses and trams in nine Croatian cities. Know when to leave, and when to get off.</p>
     <div class="city-hud" role="group" aria-label="Scrub through Split's day">
       <div class="hud-telemetry">
         <span class="pulse-dot" aria-hidden="true"></span>
@@ -457,14 +457,14 @@
   <div class="wrap">
     <div data-reveal>
       <p class="eyebrow"><span class="eyebrow-bar" aria-hidden="true"></span>Across Croatia</p>
-      <h2 class="sec-title">Eight cities, one app.</h2>
+      <h2 class="sec-title">Nine cities, one app.</h2>
       <p class="sec-lede" style="color:var(--soft)">TransitWatch follows you automatically from the coast to inland Croatia — or lets you jump to any city in a tap. Hover or tap a city to inspect its network.</p>
     </div>
 
     <div class="cities-stats" data-reveal>
-      <div class="stat-item"><strong class="tnum" data-countup="8">8</strong><span>Croatian cities</span></div>
-      <div class="stat-item"><strong class="tnum" data-countup="527">527</strong><span>Transit lines</span></div>
-      <div class="stat-item"><strong class="tnum" data-countup="7015">7,015</strong><span>Mapped stops</span></div>
+      <div class="stat-item"><strong class="tnum" data-countup="9">9</strong><span>Croatian cities</span></div>
+      <div class="stat-item"><strong class="tnum" data-countup="547">547</strong><span>Transit lines</span></div>
+      <div class="stat-item"><strong class="tnum" data-countup="7244">7,244</strong><span>Mapped stops</span></div>
     </div>
 
     <div class="cities-explorer">
@@ -474,6 +474,7 @@
       <path class="hr-arc" d="M76.3 215.8 Q99 176 122.2 165.1"/>
       <path class="hr-arc" d="M122.2 165.1 Q182 124 241.8 111.9"/>
       <path class="hr-arc" d="M241.8 111.9 Q347 112 452.4 140.0"/>
+      <path class="hr-arc" d="M241.8 111.9 Q225 116 208.8 147.7"/>
       <path class="hr-arc" d="M122.2 165.1 Q153 218 184.0 298.0"/>
       <path class="hr-arc" d="M184.0 298.0 Q210 305 235.6 339.6"/>
       <path class="hr-arc" d="M235.6 339.6 Q257 337 279.0 363.2"/>
@@ -487,6 +488,7 @@
       <g class="city-pin" data-pin-id="sibenik" tabindex="0" role="button" aria-label="Šibenik"><circle cx="235.6" cy="339.6" r="22" fill="transparent"/><circle class="pin-ring" cx="235.6" cy="339.6" r="8"/><circle class="pin-dot" cx="235.6" cy="339.6" r="5.5"/><text x="222" y="346" text-anchor="end">Šibenik</text></g>
       <g class="city-pin" data-pin-id="dubrovnik" tabindex="0" role="button" aria-label="Dubrovnik"><circle cx="406.3" cy="454.8" r="22" fill="transparent"/><circle class="pin-ring" cx="406.3" cy="454.8" r="8"/><circle class="pin-dot" cx="406.3" cy="454.8" r="5.5"/><text x="393" y="459" text-anchor="end">Dubrovnik</text></g>
       <g class="city-pin is-plan" data-pin-id="osijek" tabindex="0" role="button" aria-label="Osijek"><circle cx="452.4" cy="140.0" r="22" fill="transparent"/><circle class="pin-ring" cx="452.4" cy="140.0" r="8"/><circle class="pin-dot" cx="452.4" cy="140.0" r="5.5"/><text x="452" y="123" text-anchor="middle">Osijek</text></g>
+      <g class="city-pin is-plan" data-pin-id="karlovac" tabindex="0" role="button" aria-label="Karlovac"><circle cx="208.8" cy="147.7" r="22" fill="transparent"/><circle class="pin-ring" cx="208.8" cy="147.7" r="8"/><circle class="pin-dot" cx="208.8" cy="147.7" r="5.5"/><text x="222" y="152" text-anchor="start">Karlovac</text></g>
     </svg>
         <div class="city-telemetry">
           <div>
@@ -539,6 +541,10 @@
       <button type="button" class="city-card" data-city-id="osijek" data-name="Osijek" data-operator="GPP Osijek" data-lines="14" data-stops="315" data-mode="Buses & Trams · Timetable" data-feed="Schedule-based timetable (no public GPS feed)" data-live="0" aria-pressed="false">
         <div class="city-card-top"><h3>Osijek</h3><span class="city-pill is-plan">Timetable</span></div>
         <div class="city-card-meta">GPP Osijek · <span class="tnum">14</span> lines</div>
+      </button>
+      <button type="button" class="city-card" data-city-id="karlovac" data-name="Karlovac" data-operator="Autotransport Karlovac" data-lines="20" data-stops="229" data-mode="Buses · Timetable" data-feed="Schedule-based timetable (no public GPS feed)" data-live="0" aria-pressed="false">
+        <div class="city-card-top"><h3>Karlovac</h3><span class="city-pill is-plan">Timetable</span></div>
+        <div class="city-card-meta">Autotransport Karlovac · <span class="tnum">20</span> lines</div>
       </button>
       </div>
     </div>
