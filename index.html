@@ -4,70 +4,572 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d0d0e">
-<title>TransitWatch: live buses and trams across Croatia</title>
-<meta name="description" content="Live buses and trams in eight Croatian cities, for iPhone. See when your ride really comes and when to leave.">
-<link rel="stylesheet" href="assets/site.css?v=1d3c3ac5">
+<title>TransitWatch — Live buses and trams across Croatia</title>
+<meta name="description" content="Live buses and trams in eight Croatian cities, for iPhone. See where your ride really is, when to leave, and when to get off.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=257bdcc1">
+<link rel="stylesheet" href="assets/site.css?v=b02f71d4">
 <link rel="alternate" hreflang="en" href="https://sirius3615.github.io/transitwatch/">
 <link rel="alternate" hreflang="hr" href="https://sirius3615.github.io/transitwatch/hr/">
 <script>if (/^hr\b/i.test(navigator.language) && location.hash !== '#en') location.replace('hr/')</script>
 <script src="assets/split-buses.js?v=8427b3e2" defer></script>
-<script src="assets/hero.js?v=8a9cc5ff" defer></script>
+<script src="assets/hero.js?v=66b0f77e" defer></script>
+<script src="assets/motion.js?v=bff84b42" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#text">Skip to the text</a>
-<header class="site-header"><nav><a href="hr/" lang="hr" hreflang="hr">Hrvatski</a><a href="privacy.html">Privacy</a><span>Coming to the App Store</span></nav></header>
-<main>
-<div class="city" data-city>
+<div class="scroll-rail" aria-hidden="true"></div>
+<a class="skip-link" href="#showcase">Skip to content</a>
+
+<header class="site-header">
+  <nav aria-label="Primary">
+    <a class="nav-brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 44h5m16 0h10m16 0h2a3 3 0 0 0 3-3V24c0-5-3.5-8-8-8H13a5 5 0 0 0-5 5v20a3 3 0 0 0 2 3Z"/><path d="M21 16v-3a1.5 1.5 0 0 1 1.5-1.5h19A1.5 1.5 0 0 1 43 13v3"/><rect x="13" y="21" width="12" height="11" rx="2"/><rect x="29" y="21" width="12" height="11" rx="2"/><rect x="45" y="21" width="10" height="11" rx="2"/><circle cx="21" cy="44" r="5"/><circle cx="47" cy="44" r="5"/></g></svg><span>TransitWatch</span></a>
+    <div class="nav-links"><a href="#showcase">Showcase</a><a href="#live-activity">Live Activity</a><a href="#features">Features</a><a href="#cities">Cities</a></div>
+    <div class="nav-meta">
+      <a href="hr/" lang="hr" hreflang="hr">Hrvatski</a>
+      <a href="privacy.html">Privacy</a>
+      <span class="nav-pill"><span class="pulse-dot" aria-hidden="true"></span>Coming to the App Store</span>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+<section class="city" data-city aria-label="3D Split live timetable">
   <div class="city-pic"><img class="w night" src="assets/split-w-night.webp" alt="3D model of Split seen from the sea, from Marjan hill to the eastern neighbourhoods"><img class="w day" src="assets/split-w-day.webp" alt=""><img class="p night" src="assets/split-p-night.webp" alt="3D model of Split seen from the sea, from Marjan hill to the eastern neighbourhoods"><img class="p day" src="assets/split-p-day.webp" alt=""></div>
-  <canvas aria-hidden="true"></canvas><p class="city-tip" hidden></p>
-  <div class="city-head"><h1>TransitWatch</h1></div>
+  <canvas aria-hidden="true"></canvas>
+  <div class="city-tip" hidden><span class="tip-badge"></span><span class="tip-dest"></span></div>
+  <div class="city-head">
+    <p class="city-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>iPhone · Eight Croatian cities</p>
+    <h1>TransitWatch</h1>
+  </div>
   <div class="city-bar">
     <p class="city-lead">Live buses and trams in eight Croatian cities. Know when to leave, and when to get off.</p>
-    <button type="button">Pause</button>
+    <div class="city-hud" role="group" aria-label="Scrub through Split's day">
+      <div class="hud-telemetry">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="hud-clock tnum" data-clock>07:10</span>
+        <span class="hud-sep" aria-hidden="true">·</span>
+        <span class="hud-count tnum" data-count>—</span>
+      </div>
+      <div class="hud-scrubber">
+        <input type="range" min="0" max="1439" value="430" data-scrub aria-label="Scrub through Split's day">
+      </div>
+      <div class="hud-actions">
+        <button type="button" class="hud-btn" data-toggle aria-pressed="false">
+          <span class="ico-pause" aria-hidden="true">❚❚</span>
+          <span class="ico-play" aria-hidden="true">▶</span>
+          <span class="btn-label">Pause</span>
+        </button>
+        <button type="button" class="hud-btn" data-now>Now</button>
+      </div>
+    </div>
   </div>
-</div>
-<section class="night shell" id="text">
-  <p class="lede">Above is a 3D model of Split with a day of the real timetable running on it. Point at a bus, or tap it, to see where it is going. In the app, live positions show where the buses really are.</p>
-  <div class="phone-row" role="group" aria-label="Screens from the app">
-    <img src="assets/en-map.webp?v=27c88a57" width="660" height="1434" alt="Map of Split with live buses on their lines" loading="lazy">
-    <img src="assets/en-stop.webp?v=ec896100" width="660" height="1434" alt="Departures from a stop, with live countdowns" loading="lazy">
-    <img src="assets/en-trip.webp?v=9267e22d" width="660" height="1434" alt="A trip with walking, a bus and the arrival time" loading="lazy">
-    <img src="assets/en-lines.webp?v=948e2694" width="660" height="1434" alt="List of lines with the buses now running" loading="lazy">
+  <div class="scroll-cue" aria-hidden="true"><span></span></div>
+</section>
+
+<section class="night shell" id="showcase">
+  <div class="wrap">
+    <div class="night-intro" data-reveal>
+      <div>
+        <p class="eyebrow"><span class="eyebrow-bar" aria-hidden="true"></span>Inside the app</p>
+        <h2 class="sec-title">See the whole city move before you step outside.</h2>
+      </div>
+      <p class="sec-lede">Above is a 3D model of Split with a full day of the real Promet timetable running over it. Scrub the clock to watch dawn turn to rush hour. Inside TransitWatch, live GPS positions show where every vehicle really is.</p>
+    </div>
+
+    <div class="stage" data-stage data-active="0">
+      <div class="stage-tabs" role="tablist" aria-label="Interactive screens from TransitWatch">
+      <button type="button" role="tab" data-stage-tab aria-selected="true">Live map</button>
+      <button type="button" role="tab" data-stage-tab aria-selected="false">Departures</button>
+      <button type="button" role="tab" data-stage-tab aria-selected="false">Trips</button>
+      <button type="button" role="tab" data-stage-tab aria-selected="false">Lines</button>
+      </div>
+
+      <div class="stage-steps">
+      <article class="stage-step is-active" data-stage-step style="--step-c:#5CB8FF">
+        <div class="step-kicker">01 · Live map</div>
+        <h3>Every vehicle on its real route.</h3>
+        <p>Buses and trams glide along their actual street geometry in the colour of their line, with live fleet counts and quick access to the nearest stop home.</p>
+        <div class="step-chips"><span>Live GPS positions</span><span>Route-coloured badges</span><span>Nearest stop pill</span></div>
+      </article>
+      <article class="stage-step" data-stage-step style="--step-c:#FFB347">
+        <div class="step-kicker">02 · Honest departures</div>
+        <h3>No guessing. No fake countdowns.</h3>
+        <p>Every departure is clearly marked as LIVE with its real fleet bus number, Planned from the timetable, or Cancelled. A bus without GPS is shown honestly as exactly that.</p>
+        <div class="step-chips"><span>LIVE vs No GPS labels</span><span>Fleet number & plate</span><span>Instant line filters</span></div>
+      </article>
+      <article class="stage-step" data-stage-step style="--step-c:#5BD89E">
+        <div class="step-kicker">03 · Smart trips</div>
+        <h3>Know when to leave — and what if you miss it.</h3>
+        <p>Trips combine walking, rides and transfers into a calm timeline. Every leg shows backup departures right underneath so you never do mental math at the kerb.</p>
+        <div class="step-chips"><span>Door-to-door timing</span><span>If you miss it backups</span><span>One-tap Start trip</span></div>
+      </article>
+      <article class="stage-step" data-stage-step style="--step-c:#FF72B6">
+        <div class="step-kicker">04 · Every line</div>
+        <h3>City, suburban and island networks in one place.</h3>
+        <p>Browse every line with headways and active vehicle counts. Star your daily lines to pin their next departures and receive background cancellation alerts.</p>
+        <div class="step-chips"><span>City, suburban & island</span><span>Starred favourites</span><span>Live vehicle counters</span></div>
+      </article>
+      </div>
+
+      <div class="stage-sticky">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <div class="device-tilt">
+          <div class="device-frame">
+            <div class="device-screen">
+          <img data-stage-screen class="is-active" src="assets/en-map.webp?v=27c88a57" width="660" height="1434" alt="Map of Split with live buses on their lines" loading="eager">
+          <img data-stage-screen class="is-next" src="assets/en-stop.webp?v=ec896100" width="660" height="1434" alt="Departures from a stop, with live countdowns" loading="lazy">
+          <img data-stage-screen class="is-next" src="assets/en-trip.webp?v=9267e22d" width="660" height="1434" alt="A trip with walking, a bus and the arrival time" loading="lazy">
+          <img data-stage-screen class="is-next" src="assets/en-lines.webp?v=948e2694" width="660" height="1434" alt="List of lines with the buses now running" loading="lazy">
+            </div>
+          </div>
+        <div class="stage-float pos-tr is-active" data-stage-float><span class="float-badge" style="background:#FF6B6B">1</span><span>40 live in Split</span></div>
+        <div class="stage-float pos-bl" data-stage-float><span class="float-badge" style="background:#FFB347">60</span><span>LIVE · 2 min · Bus 105</span></div>
+        <div class="stage-float pos-br" data-stage-float><span class="float-badge" style="background:#A8E05F">28</span><span>If you miss it · 15:12</span></div>
+        <div class="stage-float pos-tl" data-stage-float><span class="float-badge" style="background:#5CB8FF">3</span><span>All 65 lines · live count</span></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="credit">Map data © OpenStreetMap contributors. Split 3D timetable: Promet Split.</p>
   </div>
-  <p class="credit">Map data © OpenStreetMap contributors. Timetable: Promet Split.</p>
 </section>
-<section class="section shell">
-  <h2>Waiting for a bus should not mean guessing.</h2>
-  <p class="lede">A timetable says when a bus should come. TransitWatch shows where it is, how late it runs and when you need to start walking.</p>
-  <div class="features">
-    <div><h3>Live map</h3><p>Buses and trams move along their real routes, each in the colour of its line.</p></div>
-    <div><h3>Honest departures</h3><p>Every departure is marked as live, planned or cancelled. A bus without GPS is shown as exactly that.</p></div>
-    <div><h3>When to leave</h3><p>Trips count the walk, the ride and the changes, and tell you how many minutes you still have.</p></div>
-    <div><h3>On the Lock Screen</h3><p>Start a trip and it stays on the Lock Screen and in the Dynamic Island, with a nudge one stop before yours.</p></div>
-    <div><h3>Take me home</h3><p>One tap or a word to Siri finds the way home. You can also get a reminder before the last bus.</p></div>
-    <div><h3>Share your arrival</h3><p>Send a message such as “I'm on line 8, home at 17:42” straight from your trip.</p></div>
+
+<section class="la-section shell" id="live-activity" data-la data-phase="0">
+  <div class="wrap la-grid">
+    <div data-reveal>
+      <p class="eyebrow"><span class="eyebrow-bar" aria-hidden="true"></span>Lock Screen & Dynamic Island</p>
+      <h2 class="sec-title">Follows your ride without unlocking your phone.</h2>
+      <p class="sec-lede" style="color:var(--chalk-soft)">Start a trip or pin a live bus and TransitWatch moves straight to your Lock Screen and Dynamic Island — automatically shifting from walking to riding to a bold nudge one stop before yours.</p>
+      <div class="la-controls" role="group" aria-label="Lock Screen & Dynamic Island">
+        <button type="button" class="la-phase-btn is-active" data-la-phase="0" aria-pressed="true"><span class="la-phase-num tnum">01</span><div><strong>Walk to the stop</strong><span>Full journey bar with your live walking progress and bus departure.</span></div></button>
+        <button type="button" class="la-phase-btn" data-la-phase="1" aria-pressed="false"><span class="la-phase-num tnum">02</span><div><strong>On board, live stop map</strong><span>Automatically knows you boarded and tracks every stop ahead.</span></div></button>
+        <button type="button" class="la-phase-btn" data-la-phase="2" aria-pressed="false"><span class="la-phase-num tnum">03</span><div><strong>One stop before yours</strong><span>Switches to a clear, unmistakable get-off nudge so you never miss it.</span></div></button>
+      </div>
+    </div>
+
+    <div class="la-stage" data-reveal style="--d:120ms">
+      <div class="island-wrap">
+        <button type="button" class="island-shell" data-island-shell aria-label="Tap the Dynamic Island to expand or collapse">
+          <div class="island-state is-active" data-la-island="0">
+            <div class="island-compact">
+              <span class="island-chip" style="background:rgba(255,255,255,.16);color:#fff">🚶</span>
+              <span class="tnum" style="font-size:14px;font-weight:600">4 min</span>
+            </div>
+            <div class="island-expanded">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                <span class="island-chip" style="background:#5CB8FF">6</span>
+                <strong style="font-size:14px">Walk to Pazar 1</strong>
+                <span class="tnum" style="font-size:18px;font-weight:600">4m</span>
+              </div>
+              <div class="journey-bar" style="margin-top:12px">
+                <div class="j-walk"></div><div class="j-ride"></div><div class="j-walk dim"></div>
+                <div class="j-puck">🚶</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="island-state" data-la-island="1">
+            <div class="island-compact">
+              <span style="display:inline-flex;align-items:center;gap:6px">
+                <span class="island-chip" style="background:#5CB8FF">6</span>
+                <span class="island-dots" aria-hidden="true"><i></i><i class="on"></i><i></i></span>
+              </span>
+              <span class="tnum" style="font-size:14px;font-weight:600">6 min</span>
+            </div>
+            <div class="island-expanded">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                <span class="island-chip" style="background:#5CB8FF">6</span>
+                <strong style="font-size:14px">6 → Kamen</strong>
+                <span class="tnum" style="font-size:18px;font-weight:600">6m</span>
+              </div>
+              <div class="stop-map" style="margin-top:12px">
+                <div class="stop-track">
+                  <div class="stop-track-fill"></div>
+                  <span class="stop-node done"></span><span class="stop-node done"></span><span class="stop-node target"></span>
+                  <span class="stop-bus-puck">6</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="island-state" data-la-island="2">
+            <div class="island-compact">
+              <span style="display:inline-flex;align-items:center;gap:6px">
+                <span class="island-chip" style="background:#FF8A5B">6</span>
+                <span aria-hidden="true">🔔</span>
+              </span>
+              <span style="font-size:13px;font-weight:700;color:#FF8A5B">Off</span>
+            </div>
+            <div class="island-expanded">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                <span class="island-chip" style="background:#FF8A5B">6</span>
+                <strong style="font-size:14px">Get off next</strong>
+                <span style="font-size:16px;font-weight:700;color:#FF8A5B">Off</span>
+              </div>
+              <div class="la-alert-bars" style="margin-top:12px"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </button>
+        <span class="island-hint">Tap the Dynamic Island to expand or collapse</span>
+      </div>
+
+      <div class="lock-time" aria-hidden="true">
+        <small>Friday, 1 January</small>
+        <strong class="tnum">14:01</strong>
+      </div>
+
+      <div class="la-card">
+        <div class="la-panel is-active" data-la-panel="0">
+          <div class="la-head">
+            <span class="la-badge is-walk">🚶</span>
+            <span class="la-dest">Walk to Pazar 1</span>
+            <div class="la-right">
+              <span class="la-count tnum">4 min</span>
+              <span class="la-subclock tnum">14:05</span>
+            </div>
+          </div>
+          <div class="journey-bar">
+            <div class="j-walk"></div>
+            <div class="j-ride"></div>
+            <div class="j-walk dim"></div>
+            <div class="j-puck" aria-hidden="true">🚶</div>
+          </div>
+          <div class="la-foot-row">
+            <strong>Pazar 1</strong>
+            <span class="tnum">🏁 Riva 14:24</span>
+          </div>
+        </div>
+
+        <div class="la-panel" data-la-panel="1">
+          <div class="la-head">
+            <span class="la-badge" style="background:#5CB8FF">6</span>
+            <span class="la-onboard" aria-hidden="true">●</span>
+            <span class="la-dest">Kamen</span>
+            <div class="la-right">
+              <div style="display:flex;align-items:center;justify-content:flex-end;gap:4px">
+                <span class="la-status-live"><span class="pulse-dot" style="width:6px;height:6px" aria-hidden="true"></span>LIVE</span>
+                <span class="la-count tnum">6 min</span>
+              </div>
+              <span class="la-subclock tnum">14:15</span>
+            </div>
+          </div>
+          <div class="stop-map">
+            <div class="stop-track">
+              <div class="stop-track-fill"></div>
+              <span class="stop-node done"></span>
+              <span class="stop-node done"></span>
+              <span class="stop-node target"></span>
+              <span class="stop-bus-puck">6</span>
+            </div>
+            <div class="stop-labels">
+              <span>Bačvice</span>
+              <span>Bolnica Firule</span>
+              <strong>Pazar</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="la-panel" data-la-panel="2">
+          <div class="la-head">
+            <span class="la-badge" style="background:#FF8A5B">6</span>
+            <span class="la-onboard" aria-hidden="true">●</span>
+            <span class="la-dest">Kamen</span>
+            <div class="la-right">
+              <span class="la-count" style="color:#FF8A5B">Off</span>
+            </div>
+          </div>
+          <div class="la-alert-eyebrow">🔔 STOP ALERT</div>
+          <div class="la-alert-title">Get off at the next stop</div>
+          <div class="la-alert-sub">Pazar · press the stop button</div>
+          <div class="la-alert-bars" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
-<section class="section shell">
-  <h2>Eight cities, one app.</h2>
-  <p class="lede">The app follows you from city to city, or you choose one yourself.</p>
-  <dl class="cities">
-    <div><dt>Split</dt><dd>Buses, live</dd></div>
-    <div><dt>Zagreb</dt><dd>Buses and trams, live</dd></div>
-    <div><dt>Rijeka</dt><dd>Buses, live</dd></div>
-    <div><dt>Pula</dt><dd>Buses, live</dd></div>
-    <div><dt>Zadar</dt><dd>Buses, live</dd></div>
-    <div><dt>Šibenik</dt><dd>Buses, live</dd></div>
-    <div><dt>Dubrovnik</dt><dd>Buses, live</dd></div>
-    <div><dt>Osijek</dt><dd>Buses and trams, timetable only</dd></div>
-  </dl>
+
+<section class="section shell surface-light" id="features">
+  <div class="wrap">
+    <div data-reveal>
+      <p class="eyebrow"><span class="eyebrow-bar" aria-hidden="true"></span>Built for every day</p>
+      <h2 class="sec-title">Thoughtful details that quietly save your commute.</h2>
+      <p class="sec-lede" style="color:var(--soft)">Beyond live dots on a map — widgets, on-device intelligence, Siri shortcuts, and automatic on-bus detection designed for real iPhones.</p>
+    </div>
+
+    <div class="bento">
+      <article class="bento-card is-dark span-7" data-reveal>
+        <div class="bento-text">
+          <div class="bento-tag">Widgets & Control Centre</div>
+          <h3>Your next bus before you even open the app.</h3>
+          <p>Home Screen and Lock Screen widgets for your next direct bus home (automatically flipping to Work when you’re at home), tonight’s last bus, and live departures from your nearest stop — plus iOS Control Centre buttons.</p>
+        </div>
+        <div>
+          <div class="widget-shelf">
+            <div class="ios-w">
+              <div class="ios-w-top"><span class="ios-w-badge" style="background:#FF8A5B">8</span><span>⌂ Home</span></div>
+              <div>
+                <div class="ios-w-big tnum">4<small>min</small></div>
+                <div class="ios-w-sub">Pazar 1</div>
+                <div class="ios-w-sub tnum">then 14:19, 14:34</div>
+              </div>
+            </div>
+            <div class="ios-w">
+              <div class="ios-w-top"><span>☾</span><span class="ios-w-badge" style="background:#FF8A5B">8</span></div>
+              <div>
+                <div class="ios-w-sub">Last bus home</div>
+                <div class="ios-w-big tnum">23:36</div>
+                <div class="ios-w-sub">from Pazar 1</div>
+              </div>
+            </div>
+            <div class="ios-w">
+              <div class="ios-w-top"><strong style="color:#fff">Pazar 1</strong><span style="display:inline-flex;align-items:center;gap:5px"><span class="pulse-dot" style="width:6px;height:6px" aria-hidden="true"></span>live</span></div>
+              <div class="ios-w-rows tnum">
+                <div class="ios-w-row"><span class="ios-w-badge" style="background:#5CB8FF">3</span><span>City Center One</span><b style="color:#5CB8FF">3 min</b></div>
+                <div class="ios-w-row"><span class="ios-w-badge" style="background:#FF8A5B">8</span><span>Žnjan</span><b style="color:#FF8A5B">4 min</b></div>
+                <div class="ios-w-row"><span class="ios-w-badge" style="background:#5BD89E">17</span><span>Trstenik</span><b style="color:#5BD89E">5 min</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="cc-strip">
+            <span class="cc-pill">⌂ Take me home</span>
+            <span class="cc-pill">🚌 Stops near me</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="bento-card span-5" data-reveal style="--d:80ms">
+        <div class="bento-text">
+          <div class="bento-tag">On-bus detection</div>
+          <h3>Knows which bus you’re on.</h3>
+          <p>Path-matching compares your movement, speed and heading against nearby live vehicles to detect your bus automatically — and keeps its position smooth even when an operator feed lags.</p>
+        </div>
+        <div class="corridor-demo">
+          <svg class="corridor-svg" viewBox="0 0 320 84" aria-hidden="true">
+            <path d="M16 62 C78 60, 112 20, 178 24 C232 28, 260 52, 304 34" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="10" stroke-linecap="round"/>
+            <path class="corridor-path" d="M16 62 C78 60, 112 20, 178 24 C232 28, 260 52, 304 34" fill="none" stroke="#FF8A5B" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="178" cy="24" r="14" fill="rgba(91,216,158,.2)"/>
+            <circle cx="178" cy="24" r="6" fill="#5BD89E" stroke="#141518" stroke-width="2"/>
+            <circle cx="212" cy="30" r="6.5" fill="#FF8A5B" stroke="#fff" stroke-width="2"/>
+          </svg>
+          <div class="corridor-status">
+            <span class="corridor-pill"><span class="pulse-dot" style="width:6px;height:6px" aria-hidden="true"></span>On Line 8 · Auto-detected</span>
+            <span style="font-size:12px;opacity:.62">Stop reminder armed</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="bento-card span-4" data-reveal>
+        <div class="bento-text">
+          <div class="bento-tag">On-device learning</div>
+          <h3>Learns how late a line usually runs.</h3>
+          <p>Over time, your iPhone privately notes typical delays by line, direction and hour of day — never sending a single byte to a server.</p>
+        </div>
+        <div class="delay-chart" aria-hidden="true">
+          <div class="delay-col"><span class="delay-val tnum">+1m</span><div class="delay-bar" style="--h:28%;--bar-c:rgba(18,18,18,.22);--bd:80ms"></div><span class="delay-hr tnum">07:00</span></div>
+          <div class="delay-col"><span class="delay-val tnum">+4m</span><div class="delay-bar" style="--h:72%;--bar-c:#FF8A5B;--bd:150ms"></div><span class="delay-hr tnum">08:00</span></div>
+          <div class="delay-col"><span class="delay-val tnum">0m</span><div class="delay-bar" style="--h:16%;--bar-c:#5BD89E;--bd:220ms"></div><span class="delay-hr tnum">12:00</span></div>
+          <div class="delay-col"><span class="delay-val tnum">+6m</span><div class="delay-bar" style="--h:94%;--bar-c:#FF6B6B;--bd:290ms"></div><span class="delay-hr tnum">17:00</span></div>
+          <div class="delay-col"><span class="delay-val tnum">+2m</span><div class="delay-bar" style="--h:46%;--bar-c:#FFB347;--bd:360ms"></div><span class="delay-hr tnum">20:00</span></div>
+        </div>
+      </article>
+
+      <article class="bento-card span-4" data-reveal style="--d:80ms">
+        <div class="bento-text">
+          <div class="bento-tag">Share arrival</div>
+          <h3>One tap to let them know.</h3>
+          <p>Send a clean status message straight from your trip — automatically phrased for whether you’re walking, on board, or already at the door.</p>
+        </div>
+        <div class="share-demo" data-share>
+          <div class="share-tabs" role="group" aria-label="Share arrival">
+          <button type="button" class="" aria-pressed="false" data-share-msg="I&#x27;m taking line 8, home at 17:42" data-share-time="Delivered · 17:18">Walking</button>
+          <button type="button" class="is-active" aria-pressed="true" data-share-msg="I&#x27;m on line 8, home at 17:42" data-share-time="Delivered · 17:27">On board</button>
+          <button type="button" class="" aria-pressed="false" data-share-msg="I&#x27;m home" data-share-time="Delivered · 17:42">Arrived</button>
+          </div>
+          <div class="share-bubble-wrap">
+            <div class="share-bubble" data-share-out>I'm on line 8, home at 17:42</div>
+            <span class="share-time tnum" data-share-time-out>Delivered · 17:27</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="bento-card span-4" data-reveal style="--d:160ms">
+        <div class="bento-text">
+          <div class="bento-tag">Siri & Shortcuts</div>
+          <h3>Just ask Siri.</h3>
+          <p>Ready out of the box in Siri, Spotlight and Apple Shortcuts with zero setup required.</p>
+        </div>
+        <div class="siri-demo">
+          <div class="siri-orb-row">
+            <div class="siri-orb" aria-hidden="true"></div>
+            <div class="siri-quote">“Take me home with TransitWatch”</div>
+          </div>
+          <div class="siri-chips"><span>Stops near me</span><span>Next bus home</span><span>Action Button</span></div>
+        </div>
+      </article>
+
+      <article class="bento-card span-6" data-reveal>
+        <div class="bento-text">
+          <div class="bento-tag">Notices & cancellations</div>
+          <h3>Know before you walk to the stop.</h3>
+          <p>Background checks watch your starred lines for cancelled departures and operator route notices, alerting you once per cancellation.</p>
+        </div>
+        <div class="notif-stack">
+          <div class="notif-card">
+            <div class="notif-icon" style="background:#FF6B6B">18</div>
+            <div class="notif-body">
+              <div class="notif-head"><span>Line 18 · 2 cancelled</span><time>now</time></div>
+              <p class="tnum">16:15, 16:45 · Sirobuja — HNK</p>
+            </div>
+          </div>
+          <div class="notif-card is-muted">
+            <div class="notif-icon" style="background:#5CB8FF">6</div>
+            <div class="notif-body">
+              <div class="notif-head"><span>Line 6 · Route notice</span><time>14m ago</time></div>
+              <p>Temporary diversion via Vukovarska until 19:00</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="bento-card span-6" data-reveal style="--d:80ms">
+        <div class="bento-text">
+          <div class="bento-tag">Last bus & Ride log</div>
+          <h3>Never stranded. Every ride remembered privately.</h3>
+          <p>Opt in to an automatic reminder 30 minutes before the last bus home, and view your weekly ride rhythm and favourite lines — stored strictly on your iPhone.</p>
+        </div>
+        <div class="ridelog-demo">
+          <div class="log-box">
+            <span style="font-size:12px;font-weight:600;color:var(--soft)">Last 7 days · 11 rides</span>
+            <div class="log-bars" aria-hidden="true"><span style="--h:46%;--bd:60ms"></span><span style="--h:82%;--bd:115ms"></span><span style="--h:64%;--bd:170ms"></span><span style="--h:92%;--bd:225ms"></span><span style="--h:74%;--bd:280ms"></span><span style="--h:34%;--bd:335ms"></span><span style="--h:24%;--bd:390ms"></span></div>
+            <div class="log-days" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+          </div>
+          <div class="lastbus-box">
+            <small>☾ Reminder set</small>
+            <strong class="tnum">23:36</strong>
+            <small class="tnum">Leave by 23:28 · Line 8</small>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
 </section>
-<section class="section shell">
-  <h2>Your rides stay yours.</h2>
-  <p class="lede">No account, no ads, no tracking. Your places and rides stay on your iPhone. TransitWatch is an independent app and is not run by the transport operators.</p>
-  <p class="links"><a href="privacy.html">Privacy policy</a><a href="https://github.com/Sirius3615/transitwatch/issues">Help and questions</a></p>
+
+<section class="section shell surface-light" id="cities" data-cities>
+  <div class="wrap">
+    <div data-reveal>
+      <p class="eyebrow"><span class="eyebrow-bar" aria-hidden="true"></span>Across Croatia</p>
+      <h2 class="sec-title">Eight cities, one app.</h2>
+      <p class="sec-lede" style="color:var(--soft)">TransitWatch follows you automatically from the coast to inland Croatia — or lets you jump to any city in a tap. Hover or tap a city to inspect its network.</p>
+    </div>
+
+    <div class="cities-stats" data-reveal>
+      <div class="stat-item"><strong class="tnum" data-countup="8">8</strong><span>Croatian cities</span></div>
+      <div class="stat-item"><strong class="tnum" data-countup="527">527</strong><span>Transit lines</span></div>
+      <div class="stat-item"><strong class="tnum" data-countup="7015">7,015</strong><span>Mapped stops</span></div>
+    </div>
+
+    <div class="cities-explorer">
+      <div class="croatia-panel" data-reveal>
+    <svg class="croatia-svg" viewBox="0 0 560 510" role="img" aria-label="Croatia transit network map">
+      <path class="hr-coast" d="M370.3,407.7L354.9,398.7L353.8,392.7L347.6,390.2L340.9,375.0L343.5,370.2L342.2,366.5L338.7,364.5L332.9,364.8L321.9,356.2L306.7,336.8L302.1,335.3L299.5,331.3L298.8,326.1L286.3,315.5L282.6,307.8L277.5,307.1L276.8,301.5L272.3,301.6L261.1,287.8L257.9,287.4L260.6,286.0L258.1,278.5L260.5,272.7L253.7,269.5L253.5,267.7L256.9,266.8L254.7,264.7L253.1,254.9L245.0,249.3L247.8,242.5L246.0,239.4L241.4,237.3L240.0,233.1L238.3,233.5L235.3,228.9L230.7,232.8L229.3,231.7L222.4,220.6L227.5,218.3L224.9,215.7L223.1,208.5L224.1,205.0L226.7,204.4L223.7,194.8L227.3,188.7L225.3,183.1L231.0,176.7L235.3,177.5L235.1,176.2L237.3,176.0L237.9,178.2L241.9,176.0L245.9,179.3L244.8,181.6L247.3,181.8L250.5,189.9L256.9,193.4L258.6,198.0L264.4,199.6L266.0,201.9L270.6,201.3L274.9,190.6L274.2,189.1L279.5,185.8L281.7,178.6L283.9,176.8L290.1,175.9L295.7,179.3L300.5,178.6L307.8,180.9L309.1,180.0L308.5,177.2L309.9,178.9L311.9,177.2L310.7,176.3L312.2,176.3L312.2,173.1L313.8,173.8L316.1,170.9L317.7,173.1L316.5,176.4L319.3,176.3L319.2,173.7L320.4,176.8L323.0,175.4L322.1,177.8L324.4,176.7L325.3,179.3L334.8,185.1L340.6,185.2L342.6,180.5L348.7,186.0L353.4,186.6L356.3,183.8L356.6,187.5L359.6,186.5L358.8,189.3L362.8,189.3L363.7,187.1L364.5,189.5L367.8,189.7L373.5,186.7L387.7,196.6L394.1,192.5L393.7,189.8L396.4,188.8L399.5,184.7L402.0,187.6L404.6,185.9L405.7,188.1L404.6,189.7L408.3,192.6L414.7,192.6L416.3,190.7L415.4,188.0L419.2,186.1L424.1,190.3L431.8,189.4L435.7,194.2L439.8,194.7L440.5,196.6L441.9,193.2L440.8,191.2L443.9,194.1L443.5,190.9L446.6,192.6L447.9,190.9L446.2,194.2L449.8,195.2L451.4,191.0L452.5,192.6L451.0,194.6L456.4,199.4L456.0,202.2L461.0,202.5L460.1,204.4L461.6,208.2L457.4,207.9L458.9,212.2L465.2,217.4L478.5,217.3L476.7,210.7L479.4,209.9L482.1,212.3L483.7,209.6L489.0,206.6L487.6,203.5L481.0,204.0L484.8,200.2L485.1,192.7L482.8,188.9L483.6,185.4L487.9,187.1L492.0,181.7L489.8,180.5L490.6,179.1L499.3,182.6L498.9,178.8L501.6,178.5L504.0,183.3L509.4,183.2L511.7,179.8L509.6,175.7L499.1,175.3L487.9,170.4L484.8,168.2L483.8,164.2L478.6,163.4L474.6,159.7L475.1,157.8L479.2,155.8L475.9,151.8L476.6,147.2L483.3,147.5L484.8,145.0L479.5,142.3L478.1,139.8L473.0,142.5L470.9,140.6L471.4,139.0L468.9,138.2L470.1,135.0L472.7,134.3L472.4,132.8L470.4,132.6L473.0,132.4L472.0,130.5L475.0,128.8L470.1,123.1L474.3,124.5L474.9,121.8L470.0,122.6L469.8,121.5L473.6,121.3L475.2,119.3L473.6,116.5L470.6,118.9L468.8,118.3L467.5,114.7L470.4,114.5L470.2,110.6L468.6,109.9L467.2,112.0L465.1,111.8L465.6,106.2L469.2,105.4L466.8,102.4L469.3,99.5L463.4,101.1L463.0,100.0L462.0,103.9L460.6,104.1L453.9,99.6L450.4,99.8L450.5,102.2L448.9,102.9L450.0,104.5L447.9,104.7L447.6,108.4L443.6,111.3L443.8,112.8L439.7,114.5L437.1,113.5L436.6,116.7L433.7,117.2L433.8,119.8L431.0,119.6L427.4,115.8L425.5,118.7L418.1,117.2L413.9,114.2L412.3,115.5L408.5,114.1L405.4,116.8L399.0,113.4L391.8,113.7L388.3,116.5L385.7,111.9L372.8,108.5L370.0,101.7L365.6,97.6L355.2,96.0L354.5,98.6L353.3,97.2L351.8,98.2L351.0,96.3L348.1,96.7L348.2,94.8L351.6,95.1L349.3,94.5L350.4,91.8L348.8,93.3L347.0,91.0L347.1,93.7L345.4,94.0L346.4,91.6L344.4,92.2L345.0,90.2L341.4,89.1L344.2,87.0L341.5,86.8L342.3,84.0L339.4,83.7L340.9,83.2L339.9,81.8L337.0,81.8L339.4,79.6L337.6,79.3L338.0,77.6L335.0,78.2L335.8,75.6L333.6,71.4L331.1,71.6L326.5,67.8L319.5,65.3L319.2,63.2L314.6,61.0L312.4,58.7L311.9,52.6L308.5,48.3L305.1,47.0L302.6,47.9L300.8,45.4L299.4,46.5L295.9,40.1L294.6,40.2L295.2,38.8L290.6,36.9L283.4,36.6L283.8,35.2L281.5,33.3L277.8,32.5L277.0,30.6L275.2,31.2L272.2,28.0L271.4,29.9L269.8,29.2L269.9,31.1L262.3,34.4L264.8,43.8L267.5,45.9L267.0,47.9L261.4,46.9L258.2,48.0L255.0,44.9L248.1,46.2L249.6,51.5L246.4,52.6L244.6,55.8L241.7,55.4L239.1,57.9L227.3,61.4L228.1,63.2L225.4,67.0L218.5,65.0L216.1,66.1L216.2,69.1L212.1,74.1L214.1,80.4L222.5,85.2L220.2,90.5L220.8,99.1L218.6,101.1L218.5,105.1L220.9,107.6L217.5,108.2L215.7,110.5L210.3,106.9L209.3,108.9L207.6,107.5L206.8,110.1L204.1,109.2L202.0,110.8L202.3,113.4L196.8,113.7L186.0,121.1L190.8,126.9L190.6,124.4L193.6,122.5L192.8,127.2L194.5,124.7L197.4,129.8L196.0,130.9L192.5,130.0L193.1,130.9L189.6,131.5L189.7,133.5L187.4,134.5L189.0,136.9L189.2,142.1L195.8,147.4L192.7,151.0L187.0,150.0L183.3,154.3L180.7,153.3L178.8,154.8L172.6,149.9L172.3,148.0L164.9,146.6L160.5,142.9L158.5,148.8L151.6,150.7L149.9,145.9L144.0,142.4L141.7,143.2L141.9,137.6L134.3,132.0L135.4,128.6L132.3,127.0L130.3,132.6L127.0,134.2L126.1,142.0L113.1,149.5L110.3,147.3L108.6,148.1L106.4,145.5L104.1,149.6L95.1,148.2L88.1,144.0L88.1,145.3L85.0,145.5L87.3,148.1L86.8,151.1L81.4,151.3L79.2,154.4L76.7,154.4L73.6,153.5L71.4,149.9L62.8,152.6L49.3,145.8L48.3,147.7L50.9,153.0L50.3,155.7L53.4,162.1L52.1,164.9L53.8,166.8L57.9,167.0L54.4,168.6L56.9,170.8L55.0,173.2L56.9,174.6L56.8,179.0L55.4,179.8L57.2,181.6L56.0,182.2L57.6,183.9L56.6,185.9L66.8,186.7L58.7,187.2L57.4,188.6L60.0,190.8L59.0,194.0L63.8,195.9L63.9,198.9L65.8,199.0L67.3,203.0L69.6,203.0L73.4,211.5L72.0,213.4L73.9,214.9L76.2,214.2L75.3,216.3L72.0,215.1L72.2,216.4L74.4,217.0L75.1,219.8L76.2,218.3L77.2,220.2L76.1,220.9L78.2,221.1L78.2,222.9L80.3,222.4L80.6,226.7L82.1,227.1L82.1,223.1L79.0,220.7L81.4,220.2L82.5,222.8L88.3,222.8L86.2,221.4L88.3,214.2L86.5,212.3L87.7,213.3L89.8,212.2L91.9,208.3L90.8,206.7L92.1,207.2L93.9,203.8L90.9,201.4L91.0,198.0L95.8,204.5L93.6,204.8L93.2,207.5L96.4,204.6L99.7,206.0L101.1,203.8L99.1,195.7L100.7,196.7L99.8,192.7L100.9,193.4L103.2,190.2L102.1,187.0L104.2,188.6L105.3,186.4L109.6,168.6L113.6,162.1L123.8,166.1L130.1,170.8L131.6,170.0L129.7,167.6L133.0,170.0L131.6,171.3L132.5,174.0L131.6,173.1L131.8,174.6L129.7,175.5L130.7,178.6L129.0,176.8L130.4,182.8L128.7,184.8L128.8,187.9L125.2,187.3L124.5,190.6L121.6,191.7L125.9,198.5L136.3,199.9L135.2,198.4L136.7,197.1L136.0,203.7L145.1,208.5L147.1,208.1L146.6,204.8L150.2,205.6L150.2,203.2L151.8,204.1L145.8,197.7L145.3,193.8L140.3,192.8L140.0,184.6L134.5,184.5L135.6,182.6L137.0,183.1L132.5,174.1L145.5,186.2L153.4,189.3L160.1,206.3L156.7,217.1L157.1,232.5L164.9,248.1L174.3,255.7L187.4,270.9L197.4,276.1L203.0,281.4L206.7,281.4L207.6,283.6L197.0,282.6L187.4,274.5L186.0,275.9L189.7,279.7L187.7,280.3L188.4,283.9L181.1,278.2L182.3,282.8L179.9,284.3L173.6,276.9L168.1,274.9L167.6,277.4L169.8,279.7L172.2,278.3L175.0,278.9L174.6,282.6L178.7,286.0L177.0,289.6L182.2,294.7L181.7,296.4L200.0,315.8L201.2,318.8L206.5,321.4L209.2,325.6L210.5,324.9L211.6,326.9L218.6,330.5L218.6,332.2L216.5,330.3L213.6,330.4L219.7,335.8L226.6,336.6L231.6,340.4L234.1,339.7L230.1,334.1L232.8,332.9L231.0,328.6L232.5,328.2L235.4,331.1L239.5,329.8L234.5,331.3L235.2,332.8L232.0,333.2L231.4,334.7L236.1,341.1L233.5,340.0L232.7,341.8L237.7,345.8L239.2,345.7L238.8,343.7L240.2,344.4L238.0,345.8L239.6,349.3L238.0,347.8L236.2,348.9L241.3,350.2L236.7,350.6L238.2,355.6L237.0,356.4L239.2,357.8L237.7,358.7L241.0,362.0L242.5,360.2L242.7,362.3L239.8,362.4L239.7,363.7L252.4,367.4L253.5,366.5L252.1,365.6L257.3,365.1L252.7,362.5L257.7,363.6L266.5,361.6L270.5,358.9L276.4,359.4L280.4,360.8L273.8,363.5L284.7,363.8L288.8,368.2L293.6,371.0L297.6,370.5L299.9,373.6L312.4,374.9L330.0,395.6L347.4,405.7L353.2,413.5L354.3,411.1L354.4,414.4L358.1,412.5L354.5,414.7L360.6,413.1L356.4,415.3L358.4,419.5L363.6,424.1L369.0,423.9L376.7,420.6L370.3,407.7Z M313.2,441.8L305.5,442.6L306.3,443.8L307.5,442.6L306.7,444.9L308.9,447.1L311.4,445.6L312.7,447.1L316.9,442.4L313.2,441.8Z M293.8,420.5L294.5,419.3L299.3,421.7L295.0,422.7L295.5,423.8L293.2,425.5L294.5,426.4L295.2,425.2L303.7,427.9L309.7,427.6L310.2,429.0L319.5,425.4L330.9,427.6L336.8,426.2L334.4,425.8L331.5,421.8L325.1,419.8L310.3,422.2L297.8,418.4L292.4,419.2L293.8,420.5Z M347.2,441.1L350.7,443.3L352.4,442.6L355.8,444.7L380.0,450.3L373.3,445.7L367.9,445.6L368.7,444.6L355.6,440.4L350.6,440.4L351.4,438.6L347.2,441.1Z M371.8,429.5L375.4,431.8L376.5,430.1L375.9,432.8L379.2,435.2L362.4,425.8L362.7,427.9L357.7,426.7L355.8,422.8L344.7,417.4L334.3,415.0L326.5,415.4L321.4,412.7L324.0,415.2L321.9,417.1L331.9,420.4L338.3,419.7L349.4,426.9L354.0,427.2L356.6,429.1L356.2,431.8L379.2,439.4L380.6,443.1L379.5,438.7L375.5,435.5L382.0,440.3L383.2,438.2L386.9,438.5L388.5,441.4L390.4,440.3L389.6,443.0L396.6,448.2L402.2,451.0L402.6,449.4L404.7,452.8L408.7,452.5L405.5,452.9L405.7,454.1L403.7,453.4L403.7,454.8L413.2,458.5L415.2,457.8L416.9,459.9L415.5,461.7L417.3,464.5L431.8,474.4L432.3,476.3L435.1,476.5L440.3,482.0L438.8,480.5L439.5,478.7L432.8,472.3L433.1,463.9L427.6,458.4L421.0,458.3L418.1,459.8L414.0,454.3L411.3,454.3L410.2,451.7L407.1,450.9L406.7,447.7L399.9,443.9L395.2,439.0L390.6,437.9L391.3,435.5L389.0,434.0L387.0,428.1L384.3,426.5L382.4,429.2L374.9,425.9L371.8,429.5Z M107.1,241.3L106.3,243.2L109.9,244.7L107.5,240.1L108.6,240.9L108.0,238.8L110.4,238.1L109.7,235.5L106.5,238.8L107.1,241.3Z M110.9,190.9L111.9,193.9L115.6,196.4L115.3,200.8L120.4,207.3L118.5,206.3L117.9,207.5L118.4,212.2L114.8,210.8L112.7,206.9L111.5,208.6L113.7,220.4L114.3,222.0L116.0,221.7L117.0,228.7L119.0,230.4L118.7,234.7L114.3,233.3L115.3,240.2L118.5,245.0L116.6,249.4L118.6,250.3L119.8,248.0L121.6,249.0L124.4,252.6L122.2,251.0L122.9,253.6L128.5,259.0L129.7,256.4L122.5,250.0L118.5,242.1L118.7,235.1L126.1,244.7L130.4,241.9L127.3,240.8L127.4,237.6L124.0,231.4L125.0,228.3L122.9,224.9L124.5,224.5L124.5,222.5L122.6,215.2L123.8,206.7L125.5,205.4L124.3,203.2L121.0,203.2L118.8,199.7L116.0,191.7L116.1,183.4L113.1,182.1L111.5,183.4L109.2,188.2L110.9,190.9Z M142.1,220.7L144.5,223.2L142.3,222.4L142.8,225.0L139.4,223.5L140.7,227.0L146.4,228.7L145.6,226.9L153.2,234.2L155.6,233.8L152.3,228.0L145.5,221.5L146.9,220.5L146.2,217.9L144.1,217.7L144.1,219.9L140.7,218.5L142.1,220.7Z M186.4,329.3L201.7,339.0L186.3,326.4L186.2,324.6L183.0,323.9L186.4,329.3Z M213.5,333.3L217.6,335.9L212.2,328.3L211.6,329.7L209.7,328.5L213.5,333.3Z M262.1,377.1L274.5,382.6L269.2,375.5L267.9,376.9L268.3,375.5L265.0,373.9L259.2,373.7L259.6,376.6L262.1,377.1Z M260.8,365.6L274.0,365.5L263.9,362.6L262.3,362.9L263.5,365.0L259.5,364.5L260.8,365.6Z M278.1,378.2L279.3,380.2L277.3,380.9L277.9,382.8L275.4,382.1L275.5,384.0L278.8,385.9L279.8,384.9L284.6,388.9L293.6,390.2L307.8,389.3L311.9,387.7L313.5,384.2L308.8,381.2L305.7,381.4L306.7,380.2L301.4,379.1L301.2,380.3L292.6,377.3L277.4,375.9L278.1,378.2Z M285.5,395.3L286.8,394.3L289.8,398.1L287.6,398.7L280.5,395.4L276.0,397.5L272.0,396.8L278.0,400.3L294.7,404.8L316.2,405.8L336.6,404.5L332.6,402.8L312.5,401.7L311.8,400.5L299.5,400.9L297.5,400.5L296.2,398.5L297.9,398.5L294.4,394.6L288.9,395.5L286.9,392.6L284.0,393.7L285.5,395.3Z M248.4,413.2L250.2,412.6L250.9,414.1L249.1,417.1L259.7,415.9L263.1,412.4L263.4,409.9L258.5,411.6L257.9,409.1L251.6,409.7L247.7,411.6L248.4,413.2Z M155.0,295.7L152.1,292.9L152.4,295.0L157.2,296.7L165.2,304.5L173.8,318.4L181.4,324.9L175.8,318.9L182.1,322.6L183.1,320.8L179.5,318.7L175.2,312.8L169.8,309.8L166.5,301.5L162.2,299.9L154.7,291.3L156.5,295.4L153.7,294.0L155.0,295.7Z M189.3,314.7L193.5,317.9L193.9,320.2L201.2,322.5L195.1,314.1L186.3,308.2L185.4,309.2L189.3,314.7Z M153.3,289.0L151.3,284.9L157.3,289.0L158.0,286.3L156.1,286.6L149.4,282.1L153.3,289.0Z M147.9,272.1L149.9,273.5L151.9,272.2L149.0,264.7L147.3,265.7L148.4,269.4L145.8,270.5L147.9,272.1Z M149.4,242.1L156.7,250.3L155.7,250.9L159.2,254.6L159.4,256.5L158.0,256.7L159.1,258.5L164.6,261.3L169.1,268.1L172.1,267.3L174.8,269.5L172.6,271.5L174.4,275.9L179.6,279.1L176.1,274.6L183.1,277.6L182.3,275.7L184.0,275.8L180.4,271.5L185.8,275.2L185.0,272.6L169.2,258.5L169.3,262.6L159.3,250.8L171.9,258.7L169.7,254.7L165.1,252.6L158.7,243.9L155.7,244.5L156.3,248.0L144.9,233.9L149.4,242.1Z M175.7,308.6L178.8,310.9L171.3,301.4L171.8,304.8L175.7,308.6Z M174.5,299.2L180.8,306.6L182.4,305.3L184.7,309.5L186.0,308.2L180.1,300.3L170.7,293.3L170.8,296.3L174.5,299.2Z"/>
+      <path class="hr-arc" d="M76.3 215.8 Q99 176 122.2 165.1"/>
+      <path class="hr-arc" d="M122.2 165.1 Q182 124 241.8 111.9"/>
+      <path class="hr-arc" d="M241.8 111.9 Q347 112 452.4 140.0"/>
+      <path class="hr-arc" d="M122.2 165.1 Q153 218 184.0 298.0"/>
+      <path class="hr-arc" d="M184.0 298.0 Q210 305 235.6 339.6"/>
+      <path class="hr-arc" d="M235.6 339.6 Q257 337 279.0 363.2"/>
+      <path class="hr-arc" d="M279.0 363.2 Q343 395 406.3 454.8"/>
+      <path class="hr-arc" d="M241.8 111.9 Q260 224 279.0 363.2"/>
+      <g class="city-pin" data-pin-id="split" tabindex="0" role="button" aria-label="Split"><circle cx="279.0" cy="363.2" r="22" fill="transparent"/><circle class="pin-ring" cx="279.0" cy="363.2" r="8"/><circle class="pin-dot" cx="279.0" cy="363.2" r="5.5"/><text x="292" y="361" text-anchor="start">Split</text></g>
+      <g class="city-pin" data-pin-id="zagreb" tabindex="0" role="button" aria-label="Zagreb"><circle cx="241.8" cy="111.9" r="22" fill="transparent"/><circle class="pin-ring" cx="241.8" cy="111.9" r="8"/><circle class="pin-dot" cx="241.8" cy="111.9" r="5.5"/><text x="242" y="95" text-anchor="middle">Zagreb</text></g>
+      <g class="city-pin" data-pin-id="rijeka" tabindex="0" role="button" aria-label="Rijeka"><circle cx="122.2" cy="165.1" r="22" fill="transparent"/><circle class="pin-ring" cx="122.2" cy="165.1" r="8"/><circle class="pin-dot" cx="122.2" cy="165.1" r="5.5"/><text x="135" y="158" text-anchor="start">Rijeka</text></g>
+      <g class="city-pin" data-pin-id="pula" tabindex="0" role="button" aria-label="Pula"><circle cx="76.3" cy="215.8" r="22" fill="transparent"/><circle class="pin-ring" cx="76.3" cy="215.8" r="8"/><circle class="pin-dot" cx="76.3" cy="215.8" r="5.5"/><text x="63" y="220" text-anchor="end">Pula</text></g>
+      <g class="city-pin" data-pin-id="zadar" tabindex="0" role="button" aria-label="Zadar"><circle cx="184.0" cy="298.0" r="22" fill="transparent"/><circle class="pin-ring" cx="184.0" cy="298.0" r="8"/><circle class="pin-dot" cx="184.0" cy="298.0" r="5.5"/><text x="170" y="304" text-anchor="end">Zadar</text></g>
+      <g class="city-pin" data-pin-id="sibenik" tabindex="0" role="button" aria-label="Šibenik"><circle cx="235.6" cy="339.6" r="22" fill="transparent"/><circle class="pin-ring" cx="235.6" cy="339.6" r="8"/><circle class="pin-dot" cx="235.6" cy="339.6" r="5.5"/><text x="222" y="346" text-anchor="end">Šibenik</text></g>
+      <g class="city-pin" data-pin-id="dubrovnik" tabindex="0" role="button" aria-label="Dubrovnik"><circle cx="406.3" cy="454.8" r="22" fill="transparent"/><circle class="pin-ring" cx="406.3" cy="454.8" r="8"/><circle class="pin-dot" cx="406.3" cy="454.8" r="5.5"/><text x="393" y="459" text-anchor="end">Dubrovnik</text></g>
+      <g class="city-pin is-plan" data-pin-id="osijek" tabindex="0" role="button" aria-label="Osijek"><circle cx="452.4" cy="140.0" r="22" fill="transparent"/><circle class="pin-ring" cx="452.4" cy="140.0" r="8"/><circle class="pin-dot" cx="452.4" cy="140.0" r="5.5"/><text x="452" y="123" text-anchor="middle">Osijek</text></g>
+    </svg>
+        <div class="city-telemetry">
+          <div>
+            <div class="tel-head">
+              <span class="pulse-dot tel-dot" data-detail-dot aria-hidden="true"></span>
+              <strong data-detail-name>Split</strong>
+            </div>
+            <div class="tel-op" data-detail-op>Promet Split</div>
+          </div>
+          <div class="tel-nums tnum">
+            <div><b data-detail-lines>65</b><span>Lines</span></div>
+            <div><b data-detail-stops>1407</b><span>Stops</span></div>
+          </div>
+          <div class="tel-foot">
+            <span data-detail-mode>Buses · Live GPS</span>
+            <span class="tnum" data-detail-feed>Live refresh every 5 s</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="city-cards" data-reveal style="--d:90ms">
+      <button type="button" class="city-card is-active" data-city-id="split" data-name="Split" data-operator="Promet Split" data-lines="65" data-stops="1407" data-mode="Buses · Live GPS" data-feed="Live refresh every 5 s" data-live="1" aria-pressed="true">
+        <div class="city-card-top"><h3>Split</h3><span class="city-pill">Live</span></div>
+        <div class="city-card-meta">Promet Split · <span class="tnum">65</span> lines</div>
+      </button>
+      <button type="button" class="city-card" data-city-id="zagreb" data-name="Zagreb" data-operator="ZET" data-lines="155" data-stops="2504" data-mode="Buses & Trams · Live GPS" data-feed="Live refresh every 10 s" data-live="1" aria-pressed="false">
+        <div class="city-card-top"><h3>Zagreb</h3><span class="city-pill">Live + Tram</span></div>
+        <div class="city-card-meta">ZET · <span class="tnum">155</span> lines</div>
+      </button>
+      <button type="button" class="city-card" data-city-id="rijeka" data-name="Rijeka" data-operator="Autotrolej" data-lines="95" data-stops="1035" data-mode="Buses · Live GPS" data-feed="Live refresh every 10 s" data-live="1" aria-pressed="false">
+        <div class="city-card-top"><h3>Rijeka</h3><span class="city-pill">Live</span></div>
+        <div class="city-card-meta">Autotrolej · <span class="tnum">95</span> lines</div>
+      </button>
+      <button type="button" class="city-card" data-city-id="pula" data-name="Pula" data-operator="Pulapromet" data-lines="44" data-stops="322" data-mode="Buses · Live GPS" data-feed="Live refresh every 12 s" data-live="1" aria-pressed="false">
+        <div class="city-card-top"><h3>Pula</h3><span class="city-pill">Live</span></div>
+        <div class="city-card-meta">Pulapromet · <span class="tnum">44</span> lines</div>
+      </button>
+      <button type="button" class="city-card" data-city-id="zadar" data-name="Zadar" data-operator="Liburnija" data-lines="97" data-stops="864" data-mode="Buses · Live GPS" data-feed="Live refresh every 15 s" data-live="1" aria-pressed="false">
+        <div class="city-card-top"><h3>Zadar</h3><span class="city-pill">Live</span></div>
+        <div class="city-card-meta">Liburnija · <span class="tnum">97</span> lines</div>
+      </button>
+      <button type="button" class="city-card" data-city-id="sibenik" data-name="Šibenik" data-operator="Gradski parking" data-lines="12" data-stops="225" data-mode="Buses · Live GPS" data-feed="Live refresh every 8 s" data-live="1" aria-pressed="false">
+        <div class="city-card-top"><h3>Šibenik</h3><span class="city-pill">Live</span></div>
+        <div class="city-card-meta">Gradski parking · <span class="tnum">12</span> lines</div>
+      </button>
+      <button type="button" class="city-card" data-city-id="dubrovnik" data-name="Dubrovnik" data-operator="Libertas" data-lines="45" data-stops="343" data-mode="Buses · Live GPS" data-feed="Live refresh every 10 s" data-live="1" aria-pressed="false">
+        <div class="city-card-top"><h3>Dubrovnik</h3><span class="city-pill">Live</span></div>
+        <div class="city-card-meta">Libertas · <span class="tnum">45</span> lines</div>
+      </button>
+      <button type="button" class="city-card" data-city-id="osijek" data-name="Osijek" data-operator="GPP Osijek" data-lines="14" data-stops="315" data-mode="Buses & Trams · Timetable" data-feed="Schedule-based timetable (no public GPS feed)" data-live="0" aria-pressed="false">
+        <div class="city-card-top"><h3>Osijek</h3><span class="city-pill is-plan">Timetable</span></div>
+        <div class="city-card-meta">GPP Osijek · <span class="tnum">14</span> lines</div>
+      </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section shell surface-light" id="privacy">
+  <div class="wrap privacy-box">
+    <div data-reveal>
+      <p class="eyebrow"><span class="eyebrow-bar" aria-hidden="true"></span>Privacy by architecture</p>
+      <h2 class="sec-title">Your rides stay yours.</h2>
+      <p class="sec-lede" style="color:var(--soft)">No accounts, no ads, no analytics SDKs, no cloud profiles. Your saved places, usual delays and ride log never leave your iPhone. TransitWatch is an independent app and is not run by the transport operators.</p>
+      <div class="links">
+        <a class="btn-solid" href="privacy.html">Read privacy policy</a>
+        <a class="btn-ghost" href="https://github.com/Sirius3615/transitwatch/issues">Help & feedback on GitHub</a>
+      </div>
+    </div>
+
+    <div class="privacy-pillars">
+        <div class="pillar" data-reveal style="--d:0ms"><strong>0</strong><span>Accounts or sign-ups required</span></div>
+        <div class="pillar" data-reveal style="--d:70ms"><strong>0</strong><span>Ads, trackers or third-party SDKs</span></div>
+        <div class="pillar" data-reveal style="--d:140ms"><strong>100%</strong><span>Places, delays & ride log stay on-device</span></div>
+        <div class="pillar" data-reveal style="--d:210ms"><strong>Direct</strong><span>Live feeds fetched straight from operators</span></div>
+    </div>
+  </div>
 </section>
 </main>
-<footer class="footer"><span>© 2027 TransitWatch</span><span>Times can change. Check with the operator when it matters.</span></footer>
+
+<footer class="footer">
+  <span>© 2027 TransitWatch</span>
+  <span>Times can change. Check with the operator when it matters.</span>
+</footer>
 </body>
 </html>
