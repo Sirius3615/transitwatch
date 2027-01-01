@@ -3,18 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TransitWatch</title>
-<style>
-body{font:17px/1.6 -apple-system,system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:2rem 1.25rem;color:#1c1c1e;background:#fff}
-h1{font-size:1.7rem}
-@media (prefers-color-scheme:dark){body{color:#eee;background:#111}a{color:#7fc4ff}}
-</style>
+<meta name="theme-color" content="#0d0d0e">
+<title>TransitWatch: live buses and trams across Croatia</title>
+<meta name="description" content="Live buses and trams in eight Croatian cities, for iPhone. See when your ride really comes and when to leave.">
+<link rel="stylesheet" href="assets/site.css?v=1d3c3ac5">
+<link rel="alternate" hreflang="en" href="https://sirius3615.github.io/transitwatch/">
+<link rel="alternate" hreflang="hr" href="https://sirius3615.github.io/transitwatch/hr/">
+<script>if (/^hr\b/i.test(navigator.language) && location.hash !== '#en') location.replace('hr/')</script>
+<script src="assets/split-buses.js?v=8427b3e2" defer></script>
+<script src="assets/hero.js?v=8a9cc5ff" defer></script>
 </head>
 <body>
-<h1>TransitWatch</h1>
-<p>Live buses and trams in Croatian cities, for iPhone. An independent app, not run by the transport operators.</p>
-<p lang="hr">Autobusi i tramvaji uživo u hrvatskim gradovima, za iPhone. Neovisna aplikacija koju ne vode prijevoznici.</p>
-<p><a href="privacy.html">Privacy policy</a> · <a href="privacy.html#hr" lang="hr">Pravila privatnosti</a></p>
-<p><a href="https://github.com/Sirius3615/transitwatch/issues">Help and questions</a> · <a href="https://github.com/Sirius3615/transitwatch/issues" lang="hr">Pomoć i pitanja</a></p>
+<a class="skip-link" href="#text">Skip to the text</a>
+<header class="site-header"><nav><a href="hr/" lang="hr" hreflang="hr">Hrvatski</a><a href="privacy.html">Privacy</a><span>Coming to the App Store</span></nav></header>
+<main>
+<div class="city" data-city>
+  <div class="city-pic"><img class="w night" src="assets/split-w-night.webp" alt="3D model of Split seen from the sea, from Marjan hill to the eastern neighbourhoods"><img class="w day" src="assets/split-w-day.webp" alt=""><img class="p night" src="assets/split-p-night.webp" alt="3D model of Split seen from the sea, from Marjan hill to the eastern neighbourhoods"><img class="p day" src="assets/split-p-day.webp" alt=""></div>
+  <canvas aria-hidden="true"></canvas><p class="city-tip" hidden></p>
+  <div class="city-head"><h1>TransitWatch</h1></div>
+  <div class="city-bar">
+    <p class="city-lead">Live buses and trams in eight Croatian cities. Know when to leave, and when to get off.</p>
+    <button type="button">Pause</button>
+  </div>
+</div>
+<section class="night shell" id="text">
+  <p class="lede">Above is a 3D model of Split with a day of the real timetable running on it. Point at a bus, or tap it, to see where it is going. In the app, live positions show where the buses really are.</p>
+  <div class="phone-row" role="group" aria-label="Screens from the app">
+    <img src="assets/en-map.webp?v=27c88a57" width="660" height="1434" alt="Map of Split with live buses on their lines" loading="lazy">
+    <img src="assets/en-stop.webp?v=ec896100" width="660" height="1434" alt="Departures from a stop, with live countdowns" loading="lazy">
+    <img src="assets/en-trip.webp?v=9267e22d" width="660" height="1434" alt="A trip with walking, a bus and the arrival time" loading="lazy">
+    <img src="assets/en-lines.webp?v=948e2694" width="660" height="1434" alt="List of lines with the buses now running" loading="lazy">
+  </div>
+  <p class="credit">Map data © OpenStreetMap contributors. Timetable: Promet Split.</p>
+</section>
+<section class="section shell">
+  <h2>Waiting for a bus should not mean guessing.</h2>
+  <p class="lede">A timetable says when a bus should come. TransitWatch shows where it is, how late it runs and when you need to start walking.</p>
+  <div class="features">
+    <div><h3>Live map</h3><p>Buses and trams move along their real routes, each in the colour of its line.</p></div>
+    <div><h3>Honest departures</h3><p>Every departure is marked as live, planned or cancelled. A bus without GPS is shown as exactly that.</p></div>
+    <div><h3>When to leave</h3><p>Trips count the walk, the ride and the changes, and tell you how many minutes you still have.</p></div>
+    <div><h3>On the Lock Screen</h3><p>Start a trip and it stays on the Lock Screen and in the Dynamic Island, with a nudge one stop before yours.</p></div>
+    <div><h3>Take me home</h3><p>One tap or a word to Siri finds the way home. You can also get a reminder before the last bus.</p></div>
+    <div><h3>Share your arrival</h3><p>Send a message such as “I'm on line 8, home at 17:42” straight from your trip.</p></div>
+  </div>
+</section>
+<section class="section shell">
+  <h2>Eight cities, one app.</h2>
+  <p class="lede">The app follows you from city to city, or you choose one yourself.</p>
+  <dl class="cities">
+    <div><dt>Split</dt><dd>Buses, live</dd></div>
+    <div><dt>Zagreb</dt><dd>Buses and trams, live</dd></div>
+    <div><dt>Rijeka</dt><dd>Buses, live</dd></div>
+    <div><dt>Pula</dt><dd>Buses, live</dd></div>
+    <div><dt>Zadar</dt><dd>Buses, live</dd></div>
+    <div><dt>Šibenik</dt><dd>Buses, live</dd></div>
+    <div><dt>Dubrovnik</dt><dd>Buses, live</dd></div>
+    <div><dt>Osijek</dt><dd>Buses and trams, timetable only</dd></div>
+  </dl>
+</section>
+<section class="section shell">
+  <h2>Your rides stay yours.</h2>
+  <p class="lede">No account, no ads, no tracking. Your places and rides stay on your iPhone. TransitWatch is an independent app and is not run by the transport operators.</p>
+  <p class="links"><a href="privacy.html">Privacy policy</a><a href="https://github.com/Sirius3615/transitwatch/issues">Help and questions</a></p>
+</section>
+</main>
+<footer class="footer"><span>© 2027 TransitWatch</span><span>Times can change. Check with the operator when it matters.</span></footer>
 </body>
 </html>
