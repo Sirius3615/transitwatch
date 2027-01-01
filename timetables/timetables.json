@@ -1,0 +1,47 @@
+{
+ "format": 1,
+ "cities": {
+  "split": {
+   "made": "2027-01-01T12:52:36Z",
+   "sha256": "a2a32b8d9123c9158bddbcf66931c980859a16c1993991e1d32a329c0435252f",
+   "bytes": 1413071,
+   "file": "split-a2a32b8d9123.json"
+  },
+  "zagreb": {
+   "made": "2027-01-01T12:52:36Z",
+   "sha256": "28eb29d8e5750d09d45d3fed806f9503f8f5780f099313e673c2c3e65412b116",
+   "bytes": 1476197,
+   "file": "zagreb-28eb29d8e575.json"
+  },
+  "rijeka": {
+   "made": "2027-01-01T12:52:36Z",
+   "sha256": "20900c0e8f85996edc812b1b33dbabbc17013ddcea99508ea9af39034453fc30",
+   "bytes": 980901,
+   "file": "rijeka-20900c0e8f85.json"
+  },
+  "pula": {
+   "made": "2027-01-01T12:52:36Z",
+   "sha256": "f2ccef9b9ffe4522c92686d86c6225ae4bb0ba23e7a31b60bc86033580bd6c9f",
+   "bytes": 349244,
+   "file": "pula-f2ccef9b9ffe.json"
+  },
+  "sibenik": {
+   "made": "2027-01-01T12:52:36Z",
+   "sha256": "4d0204ac50ca92f4c0a51ddba99b2ed63a5b753e6891156872f85534e2bf4de0",
+   "bytes": 115708,
+   "file": "sibenik-4d0204ac50ca.json"
+  },
+  "dubrovnik": {
+   "made": "2027-01-01T12:52:36Z",
+   "sha256": "a28525d284ac388741f51a17c30bf02fb8fbc902052a63b4599fea7640ff3ce9",
+   "bytes": 516834,
+   "file": "dubrovnik-a28525d284ac.json"
+  },
+  "osijek": {
+   "made": "2027-01-01T12:52:36Z",
+   "sha256": "c69dd421f0b031c43c82e1457e65cb395f9eb32ac9cc11894f4c859dbe45d441",
+   "bytes": 169064,
+   "file": "osijek-c69dd421f0b0.json"
+  }
+ }
+}
