@@ -523,7 +523,7 @@ body.city-day .site-header:not(.is-scrolled),
   display: flex; flex-direction: column; gap: 10px; margin-top: 32px;
 }
 .la-phase-btn {
-  display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 14px;
+  display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; gap: 14px;
   text-align: left; padding: 16px 18px; border-radius: 18px; cursor: pointer;
   border: 1px solid rgba(255, 255, 255, .08); background: rgba(255, 255, 255, .025);
   transition: all .35s var(--ease);
@@ -535,14 +535,15 @@ body.city-day .site-header:not(.is-scrolled),
   box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
 }
 .la-phase-num {
-  width: 30px; height: 30px; border-radius: 10px;
-  display: grid; place-items: center; font-size: 13px; font-weight: 700;
+  width: 32px; height: 32px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; line-height: 1;
   background: rgba(255, 255, 255, .08); color: var(--chalk-soft);
   transition: background .3s ease, color .3s ease;
 }
 .la-phase-btn.is-active .la-phase-num { background: var(--c-blue); color: #0d0d0e; }
 .la-phase-btn strong { display: block; font-size: 16px; font-weight: 600; }
-.la-phase-btn span { display: block; font-size: 14px; color: var(--chalk-soft); margin-top: 2px; }
+.la-phase-btn > div span { display: block; font-size: 14px; color: var(--chalk-soft); margin-top: 2px; }
 
 /* Lock Screen + Dynamic Island interactive mockup */
 .la-stage {
